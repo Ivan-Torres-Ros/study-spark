@@ -16,15 +16,18 @@ const QuizView = ({ quiz, onBackToSummary, onNewUpload }) => {
   const handleNextQuestion = () => {
     if (currentQuestion < quiz.questions.length - 1) {
       setCurrentQuestion(currentQuestion + 1);
+      window.scrollTo(0, 0);
     } else {
       calculateScore();
       setShowResults(true);
+      window.scrollTo(0, 0);
     }
   };
 
   const handlePreviousQuestion = () => {
     if (currentQuestion > 0) {
       setCurrentQuestion(currentQuestion - 1);
+      window.scrollTo(0, 0);
     }
   };
 
@@ -43,6 +46,7 @@ const QuizView = ({ quiz, onBackToSummary, onNewUpload }) => {
     setSelectedAnswers({});
     setShowResults(false);
     setScore(0);
+    window.scrollTo(0, 0);
   };
 
   if (showResults) {
@@ -78,11 +82,8 @@ const QuizView = ({ quiz, onBackToSummary, onNewUpload }) => {
           <button className="btn btn-primary" onClick={resetQuiz}>
             🔄 Try Again
           </button>
-          <button className="btn btn-secondary" onClick={onBackToSummary}>
-            📝 View Summary
-          </button>
           <button className="btn btn-secondary" onClick={onNewUpload}>
-            📄 New File
+            🏠 Back to Main Menu
           </button>
         </div>
       </div>

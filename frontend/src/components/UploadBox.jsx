@@ -1,9 +1,17 @@
 import React, { useState } from 'react';
 
-const UploadBox = ({ onFileUpload, onTextInput, onLoadConversation, inputMethod, setInputMethod }) => {
+const UploadBox = ({ onFileUpload, onTextInput, onLoadConversation, onAddMoreContent, onAddMoreFiles, inputMethod, setInputMethod, isEditMode, onCancelEdit, existingText, existingFiles, showConversations = true }) => {
   const [dragActive, setDragActive] = useState(false);
   const [textInput, setTextInput] = useState('');
-  const [showConversations, setShowConversations] = useState(false);
+  const [showConversationsList, setShowConversationsList] = useState(false);
+  const [addedFiles, setAddedFiles] = useState([]);
+
+  // Inicializar el textInput con el texto existente cuando se abre en modo edición
+  React.useEffect(() => {
+    if (isEditMode && existingText) {
+      setTextInput(existingText);
+    }
+  }, [isEditMode, existingText]);
 
   const handleDrag = (e) => {
     e.preventDefault();
@@ -23,6 +31,8 @@ const UploadBox = ({ onFileUpload, onTextInput, onLoadConversation, inputMethod,
     if (e.dataTransfer.files && e.dataTransfer.files[0]) {
       const file = e.dataTransfer.files[0];
       if (file.type === 'application/pdf') {
+        // Añadir archivo a la lista local y notificar al padre
+        setAddedFiles(prev => [...prev, file]);
         onFileUpload(file);
       } else {
         alert('Please upload only PDF files.');
@@ -34,7 +44,13 @@ const UploadBox = ({ onFileUpload, onTextInput, onLoadConversation, inputMethod,
     if (e.target.files && e.target.files[0]) {
       const file = e.target.files[0];
       if (file.type === 'application/pdf') {
-        onFileUpload(file);
+        if (isEditMode) {
+          onAddMoreFiles(file);
+        } else {
+          // Añadir archivo a la lista local y notificar al padre
+          setAddedFiles(prev => [...prev, file]);
+          onFileUpload(file);
+        }
       } else {
         alert('Please upload only PDF files.');
       }
@@ -43,13 +59,39 @@ const UploadBox = ({ onFileUpload, onTextInput, onLoadConversation, inputMethod,
 
   const handleTextSubmit = () => {
     if (textInput.trim()) {
-      onTextInput(textInput);
+      if (isEditMode) {
+        onAddMoreContent(textInput);
+      } else {
+        onTextInput(textInput);
+      }
+    }
+  };
+
+  const handleProcessAll = async () => {
+    if (isEditMode) {
+      // En modo edición, solo añadir contenido
+      if (textInput.trim()) {
+        onAddMoreContent(textInput);
+      }
+    } else {
+      // En modo inicial, procesar todo el contenido
+      if (textInput.trim() || addedFiles.length > 0) {
+        // Crear un objeto con todo el contenido para enviar al backend
+        const allContent = {
+          textContent: textInput.trim(),
+          files: addedFiles,
+          inputMethod: 'combined' // Indicar que es contenido combinado
+        };
+        
+        // Llamar a la función de procesamiento con todo el contenido
+        onTextInput(allContent);
+      }
     }
   };
 
   const handleLoadOldConversation = (conversationId) => {
     onLoadConversation(conversationId);
-    setShowConversations(false);
+    setShowConversationsList(false);
   };
 
   // Mock data for old conversations
@@ -60,121 +102,117 @@ const UploadBox = ({ onFileUpload, onTextInput, onLoadConversation, inputMethod,
   ];
 
   return (
-    <div className="upload-container">
-      <div className="upload-header">
-        <h2>📚 Upload your study notes</h2>
-        <p>Choose your input method below</p>
-      </div>
+    <div className="minimalist-upload">
 
-      {/* Input Method Selector */}
-      <div className="input-method-selector">
-        <button 
-          className={`method-btn ${inputMethod === 'pdf' ? 'active' : ''}`}
-          onClick={() => setInputMethod('pdf')}
-        >
-          📄 PDF Document
-        </button>
-        <button 
-          className={`method-btn ${inputMethod === 'text' ? 'active' : ''}`}
-          onClick={() => setInputMethod('text')}
-        >
-          ✍️ Direct Text Input
-        </button>
-        <button 
-          className={`method-btn ${inputMethod === 'conversation' ? 'active' : ''}`}
-          onClick={() => setInputMethod('conversation')}
-        >
-          💬 Load Old Conversation
-        </button>
-      </div>
-      
-      {/* PDF Upload Section */}
-      {inputMethod === 'pdf' && (
-        <div
-          className={`upload-box ${dragActive ? 'drag-active' : ''}`}
-          onDragEnter={handleDrag}
-          onDragLeave={handleDrag}
-          onDragOver={handleDrag}
-          onDrop={handleDrop}
-          onClick={() => document.getElementById('file-input').click()}
-        >
-          <div className="upload-content">
-            <div className="upload-icon">📄</div>
-            <p className="upload-text">
-              {dragActive ? 'Drop the file here' : 'Click or drag your PDF here'}
-            </p>
-            <p className="upload-hint">PDF files only</p>
-          </div>
-          
-          <input
-            id="file-input"
-            type="file"
-            accept=".pdf"
-            onChange={handleFileInput}
-            style={{ display: 'none' }}
-          />
-        </div>
-      )}
+      {/* Combined Input Interface */}
+      <div className="combined-input-interface">
+        <div className="input-sections">
+          {/* PDF Upload Section */}
+          <div className="pdf-upload-section">
+            <div className="section-header">
+              <h3>📄 Add PDF Documents</h3>
+              <p>Upload PDF files to analyze</p>
+            </div>
+            
+                {/* Existing Files Display */}
+                {isEditMode && existingFiles && existingFiles.length > 0 && (
+                  <div className="existing-files">
+                    <h4>📁 Current Files ({existingFiles.length}):</h4>
+                    <div className="files-list">
+                      {existingFiles.map((file, index) => (
+                        <div key={index} className="file-item">
+                          <span className="file-name">📄 {file.name}</span>
+                          <span className="file-size">({(file.size / 1024 / 1024).toFixed(2)} MB)</span>
+                        </div>
+                      ))}
+                    </div>
+                    <p className="add-more-hint">You can add more files below</p>
+                  </div>
+                )}
 
-      {/* Text Input Section */}
-      {inputMethod === 'text' && (
-        <div className="text-input-section">
-          <div className="text-input-header">
-            <h3>✍️ Enter your study text</h3>
-            <p>Paste or type your study material directly</p>
-          </div>
-          <textarea
-            className="text-input"
-            placeholder="Enter your study notes, lecture content, or any text you want to analyze..."
-            value={textInput}
-            onChange={(e) => setTextInput(e.target.value)}
-            rows={8}
-          />
-          <button 
-            className="btn btn-primary"
-            onClick={handleTextSubmit}
-            disabled={!textInput.trim()}
-          >
-            🚀 Process Text
-          </button>
-        </div>
-      )}
-
-      {/* Old Conversations Section */}
-      {inputMethod === 'conversation' && (
-        <div className="conversations-section">
-          <div className="conversations-header">
-            <h3>💬 Your Previous Conversations</h3>
-            <p>Load and continue from your previous study sessions</p>
-          </div>
-          <div className="conversations-list">
-            {oldConversations.map((conversation) => (
-              <div key={conversation.id} className="conversation-item">
-                <div className="conversation-info">
-                  <h4>{conversation.title}</h4>
-                  <p>{conversation.summary}</p>
-                  <span className="conversation-date">{conversation.date}</span>
-                </div>
-                <button 
-                  className="btn btn-secondary"
-                  onClick={() => handleLoadOldConversation(conversation.id)}
-                >
-                  Load
-                </button>
+                {/* Added Files Display */}
+                {!isEditMode && addedFiles.length > 0 && (
+                  <div className="added-files">
+                    <h4>✅ Added Files:</h4>
+                    <div className="files-list">
+                      {addedFiles.map((file, index) => (
+                        <div key={index} className="file-item">
+                          <span className="file-name">📄 {file.name}</span>
+                          <span className="file-size">({(file.size / 1024 / 1024).toFixed(2)} MB)</span>
+                        </div>
+                      ))}
+                    </div>
+                    <p className="add-more-text">You can add more files or start the analysis</p>
+                  </div>
+                )}
+            
+            <div
+              className={`upload-box ${dragActive ? 'drag-active' : ''}`}
+              onDragEnter={handleDrag}
+              onDragLeave={handleDrag}
+              onDragOver={handleDrag}
+              onDrop={handleDrop}
+              onClick={() => document.getElementById('file-input').click()}
+            >
+              <div className="upload-content">
+                <div className="upload-icon">📄</div>
+                <p className="upload-text">
+                  {dragActive ? 'Drop the file here' : isEditMode ? 'Add more PDF files' : 'Click or drag your PDF here'}
+                </p>
+                <p className="upload-hint">PDF files only</p>
               </div>
-            ))}
+              
+              <input
+                id="file-input"
+                type="file"
+                accept=".pdf"
+                onChange={handleFileInput}
+                style={{ display: 'none' }}
+              />
+            </div>
           </div>
+
+              {/* Text Input Section */}
+              <div className="text-input-section">
+                <div className="section-header">
+                  <h3>✍️ Add Text Content</h3>
+                  <p>Paste or type your study material directly</p>
+                </div>
+                
+                
+                <textarea
+                  className="text-input"
+                  placeholder={isEditMode ? "Add more text content..." : "Enter your study notes, lecture content, or any text you want to analyze..."}
+                  value={textInput}
+                  onChange={(e) => setTextInput(e.target.value)}
+                  rows={6}
+                />
+              </div>
         </div>
-      )}
-      
-      <div className="upload-features">
-        <h3>✨ What does StudySpark do?</h3>
-        <ul>
-          <li>📝 Generates intelligent topic-based summaries</li>
-          <li>🧩 Creates interactive quizzes</li>
-          <li>🎯 Helps you study more efficiently</li>
-        </ul>
+
+        {/* Process Button */}
+        <div className="process-section">
+            <button 
+              className="btn btn-primary process-btn"
+              onClick={handleProcessAll}
+              disabled={!textInput.trim() && addedFiles.length === 0}
+            >
+              🚀 Start Analysis
+            </button>
+          <p className="process-hint">
+            {textInput.trim() && addedFiles.length > 0
+              ? 'Will process both text and PDFs together'
+              : textInput.trim() 
+                ? 'Will process your text content'
+                : addedFiles.length > 0
+                  ? 'Will process your PDF files'
+                  : 'Add some content to get started'
+            }
+          </p>
+        </div>
       </div>
+      
+
     </div>
   );
 };
