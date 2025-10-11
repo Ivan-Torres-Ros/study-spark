@@ -1,0 +1,63 @@
+{
+  "name": "Respond to Webhook - StudySpark",
+  "description": "Configuración del nodo Respond to Webhook para StudySpark",
+  "node_config": {
+    "id": "respond_webhook",
+    "name": "Respond to Webhook",
+    "type": "n8n-nodes-base.respondToWebhook",
+    "position": [1400, 300],
+    "parameters": {
+      "respondWith": "json",
+      "responseBody": {
+        "success": true,
+        "job_id": "{{ $json.job_id }}",
+        "message": "Procesamiento completado exitosamente",
+        "summary": {
+          "text": "{{ $json.summary_text }}",
+          "key_points": "{{ $json.key_points }}",
+          "model_used": "facebook/bart-large-cnn"
+        },
+        "audio": {
+          "url": "{{ $json.audio_url }}",
+          "duration": "{{ $json.audio_duration }}",
+          "voice_id": "JBFqnCBsd6RMkjVDRZzb"
+        },
+        "video": {
+          "url": "{{ $json.video_url }}",
+          "thumbnail": "{{ $json.thumbnail_url }}",
+          "duration": "{{ $json.video_duration }}",
+          "service": "fal.run/veed/fabric-1.0"
+        },
+        "processing_time": "{{ $json.processing_time }}",
+        "apis_used": [
+          "Hugging Face (facebook/bart-large-cnn)",
+          "Eleven Labs (JBFqnCBsd6RMkjVDRZzb)",
+          "Veed.io (fal.run/veed/fabric-1.0)"
+        ]
+      },
+      "options": {
+        "responseCode": 200
+      }
+    }
+  },
+  "connections": {
+    "from_veed_node": {
+      "main": [
+        [
+          {
+            "node": "respond_webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "instructions": {
+    "step_1": "Agrega un nodo 'Respond to Webhook' al final de tu workflow",
+    "step_2": "Conecta el último nodo (Veed) al nodo 'Respond to Webhook'",
+    "step_3": "Configura el nodo con la respuesta JSON mostrada arriba",
+    "step_4": "Asegúrate de que el workflow esté activo",
+    "step_5": "Prueba el webhook con: python test_with_your_apis.py"
+  }
+}

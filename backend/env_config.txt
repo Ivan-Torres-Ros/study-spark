@@ -1,0 +1,46 @@
+# Copia este contenido a tu archivo .env
+# ================================================
+
+# OpenAI API Key (para el backend local)
+OPENAI_API_KEY=your_openai_api_key_here
+
+# n8n Configuration - CONFIGURA ESTA URL CON TU INSTANCIA DE N8N
+N8N_BASE_URL=https://tu-n8n-instancia.com
+N8N_WEBHOOK_URL=https://tu-n8n-instancia.com/webhook/studyspark
+N8N_API_KEY=your_n8n_api_key_here
+
+# APIs utilizadas en tu workflow de n8n:
+
+# Hugging Face API (para resúmenes)
+HUGGINGFACE_API_KEY=your_huggingface_api_key_here
+HUGGINGFACE_MODEL_URL=https://api-inference.huggingface.co/models/facebook/bart-large-cnn
+
+# Eleven Labs API (para audio)
+ELEVENLABS_API_KEY=your_elevenlabs_api_key_here
+ELEVENLABS_VOICE_ID=JBFqnCBsd6RMkjVDRZzb
+ELEVENLABS_BASE_URL=https://api.elevenlabs.io/v1/text-to-speech
+
+# Veed.io via fal.run (para video)
+VEED_API_KEY=your_veed_api_key_here
+VEED_FAL_URL=https://fal.run/veed/fabric-1.0
+
+# SLNG.ai Configuration (opcional)
+SLNG_API_KEY=your_slng_api_key_here
+SLNG_BASE_URL=https://api.slng.ai
+
+# Database (for future use)
+DATABASE_URL=sqlite:///./studyspark.db
+
+# CORS Origins (comma separated)
+CORS_ORIGINS=http://localhost:3000,http://127.0.0.1:3000
+
+# Configuración de timeouts para las pruebas
+BACKEND_TIMEOUT=30.0
+N8N_TIMEOUT=120.0
+
+# ================================================
+# INSTRUCCIONES:
+# 1. Copia este contenido a un archivo llamado .env en el directorio backend/
+# 2. Reemplaza "your_xxx_api_key_here" con tus claves reales
+# 3. Configura N8N_WEBHOOK_URL con la URL de tu webhook de n8n
+# 4. Ejecuta las pruebas con: python quick_test.py

@@ -1,0 +1,204 @@
+{
+  "name": "StudySpark Webhook Example",
+  "description": "Ejemplo de configuración del webhook para StudySpark",
+  "nodes": [
+    {
+      "id": "webhook",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "position": [240, 300],
+      "parameters": {
+        "path": "studyspark",
+        "httpMethod": "POST",
+        "responseMode": "responseNode"
+      }
+    },
+    {
+      "id": "extract_pdf",
+      "name": "Extract from File",
+      "type": "n8n-nodes-base.extractFromFile",
+      "position": [460, 300],
+      "parameters": {
+        "operation": "extractFromPDF",
+        "options": {
+          "includeBinaryData": false
+        }
+      }
+    },
+    {
+      "id": "huggingface_summary",
+      "name": "Hugging Face Summary",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [680, 200],
+      "parameters": {
+        "url": "https://api-inference.huggingface.co/models/facebook/bart-large-cnn",
+        "method": "POST",
+        "headers": {
+          "Authorization": "Bearer {{ $env.HUGGINGFACE_API_KEY }}",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "inputs": "{{ $json.text }}",
+          "parameters": {
+            "max_length": 150,
+            "min_length": 30
+          }
+        }
+      }
+    },
+    {
+      "id": "elevenlabs_audio",
+      "name": "Eleven Labs Audio",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [900, 200],
+      "parameters": {
+        "url": "https://api.elevenlabs.io/v1/text-to-speech/{{ $env.ELEVENLABS_VOICE_ID }}",
+        "method": "POST",
+        "headers": {
+          "xi-api-key": "{{ $env.ELEVENLABS_API_KEY }}",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "text": "{{ $json.summary_text }}",
+          "model_id": "eleven_multilingual_v2",
+          "voice_settings": {
+            "stability": 0.5,
+            "similarity_boost": 0.5
+          }
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "veed_video",
+      "name": "Veed Video Creation",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [1120, 200],
+      "parameters": {
+        "url": "https://api.veed.io/v1/projects",
+        "method": "POST",
+        "headers": {
+          "Authorization": "Bearer {{ $env.VEED_API_KEY }}",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "title": "StudySpark Video",
+          "description": "Video generado automáticamente",
+          "script": "{{ $json.summary_text }}",
+          "voice": "{{ $json.audio_url }}",
+          "images": [
+            "{{ $json.images.woman }}",
+            "{{ $json.images.man }}"
+          ],
+          "settings": {
+            "duration": 30,
+            "quality": "high",
+            "format": "mp4"
+          }
+        }
+      }
+    },
+    {
+      "id": "respond_webhook",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "position": [1340, 200],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": {
+          "success": true,
+          "job_id": "{{ $json.job_id }}",
+          "summary": {
+            "text": "{{ $json.summary_text }}",
+            "key_points": "{{ $json.key_points }}"
+          },
+          "audio": {
+            "url": "{{ $json.audio_url }}",
+            "duration": "{{ $json.audio_duration }}"
+          },
+          "video": {
+            "url": "{{ $json.video_url }}",
+            "thumbnail": "{{ $json.thumbnail_url }}",
+            "duration": "{{ $json.video_duration }}"
+          }
+        }
+      }
+    }
+  ],
+  "connections": {
+    "webhook": {
+      "main": [
+        [
+          {
+            "node": "extract_pdf",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "extract_pdf": {
+      "main": [
+        [
+          {
+            "node": "huggingface_summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "huggingface_summary": {
+      "main": [
+        [
+          {
+            "node": "elevenlabs_audio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "elevenlabs_audio": {
+      "main": [
+        [
+          {
+            "node": "veed_video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "veed_video": {
+      "main": [
+        [
+          {
+            "node": "respond_webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [
+    {
+      "id": "studyspark",
+      "name": "StudySpark"
+    }
+  ],
+  "triggerCount": 1,
+  "updatedAt": "2024-01-01T00:00:00.000Z",
+  "versionId": "1"
+}

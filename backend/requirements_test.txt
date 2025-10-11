@@ -1,0 +1,23 @@
+# Dependencias adicionales para las pruebas del webhook
+# Instalar con: pip install -r requirements_test.txt
+
+# Dependencias existentes del proyecto
+-r requirements.txt
+
+# Dependencias para pruebas
+httpx>=0.24.0
+asyncio
+pathlib
+
+# Dependencias para crear PDFs de prueba
+reportlab>=4.0.0
+
+# Dependencias para crear imágenes de prueba
+Pillow>=10.0.0
+
+# Dependencias para procesamiento de PDFs
+PyPDF2>=3.0.0
+
+# Dependencias para testing
+pytest>=7.0.0
+pytest-asyncio>=0.21.0
