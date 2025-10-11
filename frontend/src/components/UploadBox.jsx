@@ -23,7 +23,7 @@ const UploadBox = ({ onFileUpload }) => {
       if (file.type === 'application/pdf') {
         onFileUpload(file);
       } else {
-        alert('Por favor, sube solo archivos PDF.');
+        alert('Please upload only PDF files.');
       }
     }
   };
@@ -34,7 +34,7 @@ const UploadBox = ({ onFileUpload }) => {
       if (file.type === 'application/pdf') {
         onFileUpload(file);
       } else {
-        alert('Por favor, sube solo archivos PDF.');
+        alert('Please upload only PDF files.');
       }
     }
   };
@@ -42,8 +42,8 @@ const UploadBox = ({ onFileUpload }) => {
   return (
     <div className="upload-container">
       <div className="upload-header">
-        <h2>📚 Sube tus notas de estudio</h2>
-        <p>Arrastra un archivo PDF o haz clic para seleccionar</p>
+        <h2>📚 Upload your study notes</h2>
+        <p>Drag a PDF file or click to select</p>
       </div>
       
       <div
@@ -57,9 +57,9 @@ const UploadBox = ({ onFileUpload }) => {
         <div className="upload-content">
           <div className="upload-icon">📄</div>
           <p className="upload-text">
-            {dragActive ? 'Suelta el archivo aquí' : 'Haz clic o arrastra tu PDF aquí'}
+            {dragActive ? 'Drop the file here' : 'Click or drag your PDF here'}
           </p>
-          <p className="upload-hint">Solo archivos PDF</p>
+          <p className="upload-hint">PDF files only</p>
         </div>
         
         <input
@@ -72,11 +72,11 @@ const UploadBox = ({ onFileUpload }) => {
       </div>
       
       <div className="upload-features">
-        <h3>✨ ¿Qué hace StudySpark?</h3>
+        <h3>✨ What does StudySpark do?</h3>
         <ul>
-          <li>📝 Genera resúmenes inteligentes por tema</li>
-          <li>🧩 Crea cuestionarios interactivos</li>
-          <li>🎯 Te ayuda a estudiar de forma más eficiente</li>
+          <li>📝 Generates intelligent topic-based summaries</li>
+          <li>🧩 Creates interactive quizzes</li>
+          <li>🎯 Helps you study more efficiently</li>
         </ul>
       </div>
     </div>

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudySpark - Demo</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .app {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header Styles */
+        .app-header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            text-align: center;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .app-header h1 {
+            font-size: 2.5rem;
+            color: #4a5568;
+            margin-bottom: 0.5rem;
+        }
+
+        .app-header p {
+            color: #718096;
+            font-size: 1.1rem;
+        }
+
+        /* Main Content */
+        .app-main {
+            flex: 1;
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Upload Box Styles */
+        .upload-container {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .upload-header h2 {
+            font-size: 2rem;
+            color: #2d3748;
+            margin-bottom: 1rem;
+        }
+
+        .upload-header p {
+            color: #718096;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .upload-box {
+            border: 3px dashed #cbd5e0;
+            border-radius: 15px;
+            padding: 3rem 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #f7fafc;
+        }
+
+        .upload-box:hover {
+            border-color: #667eea;
+            background: #edf2f7;
+            transform: translateY(-2px);
+        }
+
+        .upload-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .upload-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .upload-text {
+            font-size: 1.2rem;
+            color: #4a5568;
+            font-weight: 600;
+        }
+
+        .upload-hint {
+            color: #a0aec0;
+            font-size: 0.9rem;
+        }
+
+        .upload-features {
+            margin-top: 2rem;
+            text-align: left;
+        }
+
+        .upload-features h3 {
+            color: #2d3748;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .upload-features ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .upload-features li {
+            padding: 0.5rem 0;
+            color: #4a5568;
+            font-size: 1rem;
+        }
+
+        /* Button Styles */
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            margin: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: #f7fafc;
+            color: #4a5568;
+            border: 2px solid #e2e8f0;
+        }
+
+        .btn-secondary:hover {
+            background: #edf2f7;
+            border-color: #cbd5e0;
+        }
+
+        /* Demo Content */
+        .demo-content {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            width: 100%;
+            margin: 2rem auto;
+        }
+
+        .demo-section {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: #f7fafc;
+            border-radius: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .demo-section h3 {
+            color: #2d3748;
+            margin-bottom: 1rem;
+        }
+
+        .demo-section p {
+            color: #4a5568;
+            line-height: 1.6;
+        }
+
+        .status {
+            background: #f0fff4;
+            border: 1px solid #48bb78;
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 1rem 0;
+            color: #2d3748;
+        }
+
+        .warning {
+            background: #fff5f5;
+            border: 1px solid #f56565;
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 1rem 0;
+            color: #2d3748;
+        }
+
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+
+        .step {
+            background: white;
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-left: 4px solid #667eea;
+        }
+
+        .step h4 {
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+        }
+
+        .step p {
+            color: #4a5568;
+            margin-bottom: 0.5rem;
+        }
+
+        .step code {
+            background: #f7fafc;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <header class="app-header">
+            <h1>🧠 StudySpark</h1>
+            <p>Tu asistente de estudio inteligente</p>
+        </header>
+        
+        <main class="app-main">
+            <div class="demo-content">
+                <h2>🎉 ¡StudySpark está listo!</h2>
+                <p>Hemos construido una aplicación completa de estudio con IA. Aquí tienes un resumen de lo que hemos creado:</p>
+                
+                <div class="demo-section">
+                    <h3>📱 Frontend React</h3>
+                    <p>Interfaz moderna y responsive con:</p>
+                    <ul>
+                        <li>✅ Componente de subida de PDFs con drag & drop</li>
+                        <li>✅ Visualización de resúmenes por tema</li>
+                        <li>✅ Cuestionarios interactivos</li>
+                        <li>✅ Estados de carga con animaciones</li>
+                        <li>✅ Diseño completamente en español</li>
+                    </ul>
+                </div>
+
+                <div class="demo-section">
+                    <h3>🔧 Backend FastAPI</h3>
+                    <p>API REST robusta con:</p>
+                    <ul>
+                        <li>✅ Procesamiento de PDFs con PyPDF2</li>
+                        <li>✅ Integración con OpenAI GPT-3.5-turbo</li>
+                        <li>✅ Generación de resúmenes estructurados</li>
+                        <li>✅ Creación de cuestionarios automática</li>
+                        <li>✅ Manejo de errores y validación</li>
+                    </ul>
+                </div>
+
+                <div class="demo-section">
+                    <h3>🎨 Características de Diseño</h3>
+                    <p>Interfaz moderna con:</p>
+                    <ul>
+                        <li>✅ Gradientes y animaciones CSS</li>
+                        <li>✅ Diseño responsive para móviles</li>
+                        <li>✅ Iconos y emojis para mejor UX</li>
+                        <li>✅ Estados interactivos (hover, loading)</li>
+                        <li>✅ Paleta de colores profesional</li>
+                    </ul>
+                </div>
+
+                <div class="warning">
+                    <h4>⚠️ Para ejecutar la aplicación completa:</h4>
+                    <p>Necesitas instalar Node.js y configurar la API key de OpenAI:</p>
+                    
+                    <div class="step">
+                        <h4>1. Instalar Node.js</h4>
+                        <p>Descarga e instala Node.js desde <a href="https://nodejs.org" target="_blank">nodejs.org</a></p>
+                    </div>
+                    
+                    <div class="step">
+                        <h4>2. Configurar Backend</h4>
+                        <p>En la carpeta <code>backend</code>, crea un archivo <code>.env</code>:</p>
+                        <div class="code-block">OPENAI_API_KEY=tu_api_key_aqui</div>
+                    </div>
+                    
+                    <div class="step">
+                        <h4>3. Ejecutar Backend</h4>
+                        <p>En la terminal, desde la carpeta <code>backend</code>:</p>
+                        <div class="code-block">python simple_main.py</div>
+                    </div>
+                    
+                    <div class="step">
+                        <h4>4. Ejecutar Frontend</h4>
+                        <p>En otra terminal, desde la carpeta <code>frontend</code>:</p>
+                        <div class="code-block">npm install<br>npm start</div>
+                    </div>
+                </div>
+
+                <div class="status">
+                    <h4>✅ Estado Actual</h4>
+                    <p><strong>Backend:</strong> Código completo listo (requiere Python + dependencias)</p>
+                    <p><strong>Frontend:</strong> Código completo listo (requiere Node.js)</p>
+                    <p><strong>Documentación:</strong> README.md y SETUP.md incluidos</p>
+                    <p><strong>Estructura:</strong> Proyecto completamente organizado</p>
+                </div>
+
+                <div class="demo-section">
+                    <h3>🚀 Próximos Pasos</h3>
+                    <p>Una vez que tengas Node.js instalado:</p>
+                    <ol>
+                        <li>Instala las dependencias del frontend: <code>npm install</code></li>
+                        <li>Ejecuta el backend: <code>python simple_main.py</code></li>
+                        <li>Ejecuta el frontend: <code>npm start</code></li>
+                        <li>Abre http://localhost:3000 en tu navegador</li>
+                        <li>¡Sube un PDF y prueba la aplicación!</li>
+                    </ol>
+                </div>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button class="btn btn-primary" onclick="window.open('http://localhost:8000', '_blank')">
+                        🔗 Ver API Backend
+                    </button>
+                    <button class="btn btn-secondary" onclick="location.reload()">
+                        🔄 Recargar Demo
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Verificar si el backend está funcionando
+        fetch('http://localhost:8000/health')
+            .then(response => response.json())
+            .then(data => {
+                console.log('Backend funcionando:', data);
+                document.querySelector('.status').innerHTML += '<p><strong>Backend Status:</strong> ✅ Funcionando en puerto 8000</p>';
+            })
+            .catch(error => {
+                console.log('Backend no disponible:', error);
+                document.querySelector('.status').innerHTML += '<p><strong>Backend Status:</strong> ❌ No disponible (ejecuta: python simple_main.py)</p>';
+            });
+    </script>
+</body>
+</html>

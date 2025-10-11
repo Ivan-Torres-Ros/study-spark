@@ -7,13 +7,13 @@ const Loader = () => {
         <div className="loader-spinner">
           <div className="spinner"></div>
         </div>
-        <h3>🧠 Procesando tu material de estudio...</h3>
-        <p>Nuestra IA está analizando tu contenido y generando resúmenes y cuestionarios personalizados.</p>
+        <h3>🧠 Processing your study material...</h3>
+        <p>Our AI is analyzing your content and generating personalized summaries and quizzes.</p>
         <div className="loader-steps">
-          <div className="step">📄 Extrayendo texto del PDF</div>
-          <div className="step">🤖 Analizando con IA</div>
-          <div className="step">📝 Generando resúmenes</div>
-          <div className="step">🧩 Creando cuestionarios</div>
+          <div className="step">📄 Extracting text from PDF</div>
+          <div className="step">🤖 Analyzing with AI</div>
+          <div className="step">📝 Generating summaries</div>
+          <div className="step">🧩 Creating quizzes</div>
         </div>
       </div>
     </div>

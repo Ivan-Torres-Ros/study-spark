@@ -4,33 +4,33 @@ const Home = () => {
   return (
     <div className="home-page">
       <div className="hero-section">
-        <h1>¡Bienvenido a StudySpark! 🧠</h1>
-        <p>Tu asistente de estudio inteligente que transforma tus notas en conocimiento estructurado.</p>
+        <h1>Welcome to StudySpark! 🧠</h1>
+        <p>Your intelligent study assistant that transforms your notes into structured knowledge.</p>
       </div>
       
       <div className="features-grid">
         <div className="feature-card">
           <div className="feature-icon">📚</div>
-          <h3>Sube tus PDFs</h3>
-          <p>Arrastra y suelta tus notas de estudio en formato PDF</p>
+          <h3>Upload PDFs</h3>
+          <p>Drag and drop your study notes in PDF format</p>
         </div>
         
         <div className="feature-card">
           <div className="feature-icon">🤖</div>
-          <h3>IA Inteligente</h3>
-          <p>Nuestra IA analiza y organiza tu contenido automáticamente</p>
+          <h3>Smart AI</h3>
+          <p>Our AI analyzes and organizes your content automatically</p>
         </div>
         
         <div className="feature-card">
           <div className="feature-icon">📝</div>
-          <h3>Resúmenes por Tema</h3>
-          <p>Obtén resúmenes estructurados y puntos clave organizados</p>
+          <h3>Topic Summaries</h3>
+          <p>Get structured summaries and organized key points</p>
         </div>
         
         <div className="feature-card">
           <div className="feature-icon">🧩</div>
-          <h3>Cuestionarios</h3>
-          <p>Pon a prueba tu conocimiento con cuestionarios interactivos</p>
+          <h3>Interactive Quizzes</h3>
+          <p>Test your knowledge with interactive quizzes</p>
         </div>
       </div>
     </div>

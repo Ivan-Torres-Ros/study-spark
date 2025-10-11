@@ -33,7 +33,7 @@ function App() {
       setCurrentStep('summary');
     } catch (error) {
       console.error('Error processing file:', error);
-      alert('Error al procesar el archivo. Por favor, inténtalo de nuevo.');
+      alert('Error processing file. Please try again.');
     } finally {
       setIsLoading(false);
     }
@@ -59,7 +59,7 @@ function App() {
       <div className="app">
         <header className="app-header">
           <h1>🧠 StudySpark</h1>
-          <p>Tu asistente de estudio inteligente</p>
+          <p>Your intelligent study assistant</p>
         </header>
         
         <main className="app-main">

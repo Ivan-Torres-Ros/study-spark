@@ -49,24 +49,24 @@ const QuizView = ({ quiz, onBackToSummary, onNewUpload }) => {
     return (
       <div className="quiz-results">
         <div className="results-header">
-          <h2>🎉 ¡Cuestionario Completado!</h2>
+          <h2>🎉 Quiz Completed!</h2>
           <div className="score-display">
-            <h3>Tu puntuación: {score}%</h3>
-            <p>{score >= 70 ? '¡Excelente trabajo! 🎯' : score >= 50 ? 'Buen intento! 💪' : 'Sigue estudiando! 📚'}</p>
+            <h3>Your score: {score}%</h3>
+            <p>{score >= 70 ? 'Excellent work! 🎯' : score >= 50 ? 'Good try! 💪' : 'Keep studying! 📚'}</p>
           </div>
         </div>
         
         <div className="results-breakdown">
-          <h4>Revisión de respuestas:</h4>
+          <h4>Answer review:</h4>
           {quiz.questions.map((question, index) => {
             const userAnswer = selectedAnswers[index];
             const isCorrect = userAnswer === question.correctAnswer;
             return (
               <div key={index} className={`question-review ${isCorrect ? 'correct' : 'incorrect'}`}>
-                <h5>Pregunta {index + 1}: {question.question}</h5>
-                <p>Tu respuesta: {question.options[userAnswer]}</p>
+                <h5>Question {index + 1}: {question.question}</h5>
+                <p>Your answer: {question.options[userAnswer]}</p>
                 {!isCorrect && (
-                  <p>Respuesta correcta: {question.options[question.correctAnswer]}</p>
+                  <p>Correct answer: {question.options[question.correctAnswer]}</p>
                 )}
                 <p className="explanation">{question.explanation}</p>
               </div>
@@ -76,13 +76,13 @@ const QuizView = ({ quiz, onBackToSummary, onNewUpload }) => {
         
         <div className="results-actions">
           <button className="btn btn-primary" onClick={resetQuiz}>
-            🔄 Intentar de Nuevo
+            🔄 Try Again
           </button>
           <button className="btn btn-secondary" onClick={onBackToSummary}>
-            📝 Ver Resumen
+            📝 View Summary
           </button>
           <button className="btn btn-secondary" onClick={onNewUpload}>
-            📄 Nuevo Archivo
+            📄 New File
           </button>
         </div>
       </div>
@@ -95,7 +95,7 @@ const QuizView = ({ quiz, onBackToSummary, onNewUpload }) => {
   return (
     <div className="quiz-container">
       <div className="quiz-header">
-        <h2>🧩 Cuestionario Interactivo</h2>
+        <h2>🧩 Interactive Quiz</h2>
         <div className="quiz-progress">
           <div className="progress-bar">
             <div 
@@ -103,7 +103,7 @@ const QuizView = ({ quiz, onBackToSummary, onNewUpload }) => {
               style={{ width: `${progress}%` }}
             ></div>
           </div>
-          <p>Pregunta {currentQuestion + 1} de {quiz.questions.length}</p>
+          <p>Question {currentQuestion + 1} of {quiz.questions.length}</p>
         </div>
       </div>
       
@@ -131,7 +131,7 @@ const QuizView = ({ quiz, onBackToSummary, onNewUpload }) => {
           onClick={handlePreviousQuestion}
           disabled={currentQuestion === 0}
         >
-          ← Anterior
+          ← Previous
         </button>
         
         <button 
@@ -139,7 +139,7 @@ const QuizView = ({ quiz, onBackToSummary, onNewUpload }) => {
           onClick={handleNextQuestion}
           disabled={selectedAnswers[currentQuestion] === undefined}
         >
-          {currentQuestion === quiz.questions.length - 1 ? 'Finalizar' : 'Siguiente →'}
+          {currentQuestion === quiz.questions.length - 1 ? 'Finish' : 'Next →'}
         </button>
       </div>
     </div>

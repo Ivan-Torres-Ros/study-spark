@@ -1,68 +1,68 @@
-# 🧠 StudySpark - Asistente de Estudio Inteligente
+# 🧠 StudySpark - Intelligent Study Assistant
 
-StudySpark es una aplicación web que utiliza inteligencia artificial para transformar tus notas de estudio en resúmenes estructurados y cuestionarios interactivos.
+StudySpark is a web application that uses artificial intelligence to transform your study notes into structured summaries and interactive quizzes.
 
-## ✨ Características
+## ✨ Features
 
-- 📄 **Procesamiento de PDFs**: Sube tus notas en formato PDF
-- 🤖 **IA Inteligente**: Análisis automático del contenido con OpenAI
-- 📝 **Resúmenes por Tema**: Organización automática del contenido
-- 🧩 **Cuestionarios Interactivos**: Preguntas de opción múltiple personalizadas
-- 🎨 **Interfaz Moderna**: Diseño responsive y fácil de usar
-- 🇪🇸 **Completamente en Español**: Optimizado para estudiantes hispanohablantes
+- 📄 **PDF Processing**: Upload your study notes in PDF format
+- 🤖 **Smart AI**: Automatic content analysis with OpenAI
+- 📝 **Topic Summaries**: Automatic content organization
+- 🧩 **Interactive Quizzes**: Personalized multiple choice questions
+- 🎨 **Modern Interface**: Responsive design and easy to use
+- 🌍 **International Ready**: Optimized for global students
 
-## 🚀 Tecnologías
+## 🚀 Technologies
 
 ### Frontend
 - React 18
 - React Router
-- Axios para peticiones HTTP
-- CSS moderno con gradientes y animaciones
+- Axios for HTTP requests
+- Modern CSS with gradients and animations
 
 ### Backend
 - FastAPI (Python)
-- PyPDF2 para procesamiento de PDFs
-- OpenAI GPT-3.5-turbo para IA
-- CORS habilitado para desarrollo
+- PyPDF2 for PDF processing
+- OpenAI GPT-3.5-turbo for AI
+- CORS enabled for development
 
-## 📦 Instalación y Configuración
+## 📦 Installation and Setup
 
-### Prerrequisitos
-- Node.js 16+ y npm
+### Prerequisites
+- Node.js 16+ and npm
 - Python 3.8+
-- Cuenta de OpenAI con API key
+- OpenAI account with API key
 
-### 1. Clonar el repositorio
+### 1. Clone the repository
 ```bash
 git clone <repository-url>
 cd study-spark
 ```
 
-### 2. Configurar el Backend
+### 2. Setup the Backend
 
 ```bash
 cd backend
 pip install -r requirements.txt
 ```
 
-Crear archivo `.env`:
+Create `.env` file:
 ```bash
 cp env.example .env
 ```
 
-Editar `.env` y agregar tu API key de OpenAI:
+Edit `.env` and add your OpenAI API key:
 ```
-OPENAI_API_KEY=tu_api_key_aqui
+OPENAI_API_KEY=your_api_key_here
 ```
 
-Ejecutar el servidor:
+Run the server:
 ```bash
 python main.py
 ```
 
-El backend estará disponible en `http://localhost:8000`
+The backend will be available at `http://localhost:8000`
 
-### 3. Configurar el Frontend
+### 3. Setup the Frontend
 
 ```bash
 cd frontend
@@ -70,23 +70,23 @@ npm install
 npm start
 ```
 
-El frontend estará disponible en `http://localhost:3000`
+The frontend will be available at `http://localhost:3000`
 
-## 🎯 Uso
+## 🎯 Usage
 
-1. **Subir PDF**: Arrastra o selecciona un archivo PDF con tus notas
-2. **Procesamiento**: La IA analiza el contenido y genera resúmenes
-3. **Revisar Resumen**: Explora los temas organizados con puntos clave
-4. **Tomar Cuestionario**: Pon a prueba tu conocimiento con preguntas interactivas
-5. **Ver Resultados**: Revisa tus respuestas y aprende de las explicaciones
+1. **Upload PDF**: Drag or select a PDF file with your notes
+2. **Processing**: AI analyzes the content and generates summaries
+3. **Review Summary**: Explore organized topics with key points
+4. **Take Quiz**: Test your knowledge with interactive questions
+5. **View Results**: Review your answers and learn from explanations
 
 ## 🔧 API Endpoints
 
 ### `POST /process`
-Procesa un archivo PDF y devuelve resumen y cuestionario.
+Processes a PDF file and returns summary and quiz.
 
 **Request:**
-- `file`: Archivo PDF (multipart/form-data)
+- `file`: PDF file (multipart/form-data)
 
 **Response:**
 ```json
@@ -114,79 +114,79 @@ Procesa un archivo PDF y devuelve resumen y cuestionario.
 ```
 
 ### `GET /health`
-Verifica el estado del servidor.
+Checks the server status.
 
-## 🛠️ Desarrollo
+## 🛠️ Development
 
-### Estructura del Proyecto
+### Project Structure
 ```
 study-spark/
 ├── frontend/
 │   ├── src/
-│   │   ├── components/     # Componentes React
-│   │   ├── pages/         # Páginas
-│   │   └── styles.css     # Estilos globales
+│   │   ├── components/     # React components
+│   │   ├── pages/         # Pages
+│   │   └── styles.css     # Global styles
 │   └── package.json
 ├── backend/
-│   ├── main.py           # Servidor FastAPI
-│   ├── requirements.txt  # Dependencias Python
-│   └── env.example      # Variables de entorno
+│   ├── main.py           # FastAPI server
+│   ├── requirements.txt  # Python dependencies
+│   └── env.example      # Environment variables
 └── README.md
 ```
 
-### Características Técnicas
+### Technical Features
 
-- **Frontend**: Componentes modulares con React hooks
-- **Backend**: API REST con FastAPI y validación Pydantic
-- **IA**: Integración con OpenAI GPT-3.5-turbo
-- **PDF**: Procesamiento con PyPDF2
-- **CORS**: Configurado para desarrollo local
+- **Frontend**: Modular components with React hooks
+- **Backend**: REST API with FastAPI and Pydantic validation
+- **AI**: Integration with OpenAI GPT-3.5-turbo
+- **PDF**: Processing with PyPDF2
+- **CORS**: Configured for local development
 
-## 🚀 Despliegue
+## 🚀 Deployment
 
 ### Frontend (Vercel)
 ```bash
 cd frontend
 npm run build
-# Desplegar en Vercel
+# Deploy to Vercel
 ```
 
 ### Backend (Render/Railway)
 ```bash
 cd backend
-# Configurar variables de entorno en la plataforma
-# Desplegar con el archivo requirements.txt
+# Configure environment variables on the platform
+# Deploy with requirements.txt file
 ```
 
-## 🔮 Próximas Características
+## 🔮 Upcoming Features
 
-- 👤 Sistema de autenticación de usuarios
-- 📊 Historial de estudio y estadísticas
-- 🎥 Resúmenes en video
-- 📱 Aplicación móvil
-- 🔄 Sincronización entre dispositivos
-- 📚 Biblioteca de documentos
+- 👤 User authentication system
+- 📊 Study history and statistics
+- 🎥 Video summaries
+- 📱 Mobile application
+- 🔄 Cross-device synchronization
+- 📚 Document library
 
-## 🤝 Contribuir
+## 🤝 Contributing
 
-1. Fork el proyecto
-2. Crea una rama para tu feature (`git checkout -b feature/AmazingFeature`)
-3. Commit tus cambios (`git commit -m 'Add some AmazingFeature'`)
-4. Push a la rama (`git push origin feature/AmazingFeature`)
-5. Abre un Pull Request
+1. Fork the project
+2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
-## 📄 Licencia
+## 📄 License
 
-Este proyecto está bajo la Licencia MIT - ver el archivo [LICENSE](LICENSE) para detalles.
+This project is under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## 🆘 Soporte
+## 🆘 Support
 
-Si tienes problemas o preguntas:
+If you have problems or questions:
 
-1. Revisa la documentación
-2. Busca en los issues existentes
-3. Crea un nuevo issue con detalles del problema
+1. Check the documentation
+2. Search existing issues
+3. Create a new issue with problem details
 
 ---
 
-**StudySpark** - Transformando el estudio con inteligencia artificial 🧠✨
+**StudySpark** - Transforming study with artificial intelligence 🧠✨
