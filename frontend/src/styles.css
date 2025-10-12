@@ -207,8 +207,8 @@ body {
 
 /* History Button */
 .history-btn {
-  background: linear-gradient(135deg, var(--accent-600) 0%, var(--accent-500) 100%);
-  color: white;
+  background: linear-gradient(135deg, var(--accent-600) 0%, var(--accent-500) 100%) !important;
+  color: white !important;
   padding: var(--space-3) var(--space-6);
   border-radius: var(--radius-xl);
   text-decoration: none;
@@ -218,20 +218,80 @@ body {
   align-items: center;
   gap: var(--space-2);
   box-shadow: var(--shadow-sm);
-  border: none;
+  border: none !important;
   cursor: pointer;
   font-size: var(--font-size-base);
+  outline: none;
 }
 
 .history-btn:hover {
   transform: translateY(-1px);
   box-shadow: var(--shadow-md);
-  background: linear-gradient(135deg, var(--accent-700) 0%, var(--accent-600) 100%);
+  background: linear-gradient(135deg, var(--accent-700) 0%, var(--accent-600) 100%) !important;
+}
+
+.history-btn:focus {
+  outline: none !important;
+  box-shadow: var(--shadow-md), 0 0 0 3px rgba(139, 92, 246, 0.3) !important;
+  background: linear-gradient(135deg, var(--accent-600) 0%, var(--accent-500) 100%) !important;
+}
+
+.history-btn:active {
+  transform: translateY(0);
+  background: linear-gradient(135deg, var(--accent-800) 0%, var(--accent-700) 100%) !important;
+  color: white !important;
 }
 
 .history-btn svg {
   color: white;
   flex-shrink: 0;
+}
+
+/* Reset any browser default styles for history button */
+button.history-btn {
+  background: linear-gradient(135deg, var(--accent-600) 0%, var(--accent-500) 100%) !important;
+  color: white !important;
+  border: none !important;
+  outline: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  appearance: none !important;
+  box-shadow: var(--shadow-sm) !important;
+  transition: all 0.3s ease !important;
+}
+
+button.history-btn:hover {
+  background: linear-gradient(135deg, var(--accent-700) 0%, var(--accent-600) 100%) !important;
+  color: white !important;
+  transform: translateY(-1px) !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+button.history-btn:active {
+  background: linear-gradient(135deg, var(--accent-800) 0%, var(--accent-700) 100%) !important;
+  color: white !important;
+  transform: translateY(0) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+button.history-btn:focus {
+  background: linear-gradient(135deg, var(--accent-600) 0%, var(--accent-500) 100%) !important;
+  color: white !important;
+  box-shadow: var(--shadow-md), 0 0 0 3px rgba(139, 92, 246, 0.3) !important;
+}
+
+/* Force override for any inherited styles */
+button.history-btn,
+button.history-btn:visited,
+button.history-btn:link,
+button.history-btn:focus,
+button.history-btn:hover,
+button.history-btn:active {
+  background: linear-gradient(135deg, var(--accent-600) 0%, var(--accent-500) 100%) !important;
+  color: white !important;
+  border: none !important;
+  text-decoration: none !important;
+  -webkit-tap-highlight-color: transparent !important;
 }
 
 /* Main Content */

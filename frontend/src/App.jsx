@@ -241,7 +241,15 @@ function Header({ session, profile, showHistoryModal, setShowHistoryModal }) {
               {!isProfile && (
                 <button 
                   className="history-btn"
+                  type="button"
                   onClick={() => setShowHistoryModal(true)}
+                  onMouseDown={(e) => e.preventDefault()}
+                  style={{
+                    background: 'linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%)',
+                    color: 'white',
+                    border: 'none',
+                    outline: 'none'
+                  }}
                 >
                   📚 Study History
                 </button>
