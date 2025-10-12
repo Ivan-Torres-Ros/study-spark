@@ -1,0 +1,172 @@
+{
+  "timestamp": "2025-10-12T11:17:16.464985",
+  "workflow": "n8n_studyspark_complete",
+  "steps": {
+    "webhook_input": {
+      "success": true,
+      "data": {
+        "text": "\n        La inteligencia artificial está revolucionando la educación de maneras nunca antes vistas. \n        Los sistemas de IA pueden personalizar el aprendizaje adaptándose al ritmo y estilo de cada estudiante, \n        proporcionando explicaciones personalizadas y ejercicios adaptativos. Además, la IA puede analizar \n        grandes cantidades de datos educativos para identificar patrones de aprendizaje y optimizar \n        los métodos de enseñanza. Las tecnologías como el procesamiento de lenguaje natural permiten \n        crear asistentes virtuales que responden preguntas de estudiantes en tiempo real, mientras que \n        el machine learning puede predecir qué estudiantes necesitan apoyo adicional. Sin embargo, es \n        importante equilibrar la tecnología con la interacción humana, ya que la educación no solo se \n        trata de transmitir información, sino también de desarrollar habilidades sociales y emocionales.\n        ",
+        "user_id": "test_user",
+        "job_id": "489e546a-b700-4876-845a-2bcbf9ddded8",
+        "timestamp": "2025-10-12T11:17:16.465241"
+      },
+      "text_length": 948
+    },
+    "summary": {
+      "success": true,
+      "summary": "La inteligencia artificial está revolucionando la educación de maneras nunca antes. Los sistemas de IA pueden personalizar el aprendizaje adaptándose al ritmo y estilo de cada estudiante. Las tecnologías como el procesamiento de lenguaje natural permiten crear asistentes virtuales.",
+      "original_length": 948,
+      "summary_length": 282
+    },
+    "audio": {
+      "success": true,
+      "audio_file": "audio_6224f680.mp3",
+      "text": "La inteligencia artificial está revolucionando la educación de maneras nunca antes. Los sistemas de IA pueden personalizar el aprendizaje adaptándose al ritmo y estilo de cada estudiante. Las tecnologías como el procesamiento de lenguaje natural permiten crear asistentes virtuales."
+    },
+    "image": {
+      "success": true,
+      "audio_file": "audio_6224f680.mp3",
+      "image_url": "https://raw.githubusercontent.com/your-repo/study-spark/main/assets/images/man-avatar.png",
+      "text": "La inteligencia artificial está revolucionando la educación de maneras nunca antes. Los sistemas de IA pueden personalizar el aprendizaje adaptándose al ritmo y estilo de cada estudiante. Las tecnologías como el procesamiento de lenguaje natural permiten crear asistentes virtuales."
+    },
+    "video": {
+      "success": true,
+      "video_id": "mock_video_282b216c",
+      "video_url": "https://mock-veed.io/videos/mock_video_282b216c",
+      "thumbnail_url": "https://mock-veed.io/videos/mock_video_282b216c"
+    },
+    "paragraphs": {
+      "success": true,
+      "paragraphs": [
+        "La inteligencia artificial está revolucionando la educación de maneras nunca antes vistas.",
+        "Los sistemas de IA pueden personalizar el aprendizaje adaptándose al ritmo y estilo de cada estudiante,",
+        "proporcionando explicaciones personalizadas y ejercicios adaptativos. Además, la IA puede analizar",
+        "grandes cantidades de datos educativos para identificar patrones de aprendizaje y optimizar",
+        "los métodos de enseñanza. Las tecnologías como el procesamiento de lenguaje natural permiten",
+        "crear asistentes virtuales que responden preguntas de estudiantes en tiempo real, mientras que",
+        "el machine learning puede predecir qué estudiantes necesitan apoyo adicional. Sin embargo, es",
+        "importante equilibrar la tecnología con la interacción humana, ya que la educación no solo se",
+        "trata de transmitir información, sino también de desarrollar habilidades sociales y emocionales."
+      ],
+      "paragraph_count": 9
+    },
+    "questions": {
+      "success": true,
+      "questions": [
+        "¿Cómo está revolucionando la IA la educación?",
+        "¿Qué beneficios ofrece la personalización del aprendizaje?",
+        "¿Cuál es la importancia del equilibrio entre tecnología e interacción humana?"
+      ],
+      "question_count": 3
+    },
+    "extract_questions": {
+      "success": true,
+      "extracted_questions": [
+        "¿Cómo está revolucionando la IA la educación?",
+        "¿Qué beneficios ofrece la personalización del aprendizaje?",
+        "¿Cuál es la importancia del equilibrio entre tecnología e interacción humana?"
+      ]
+    },
+    "options": {
+      "success": true,
+      "options": {
+        "¿Cómo está revolucionando la IA la educación?": [
+          "Opción A",
+          "Opción B",
+          "Opción C"
+        ],
+        "¿Qué beneficios ofrece la personalización del aprendizaje?": [
+          "Opción A",
+          "Opción B",
+          "Opción C"
+        ],
+        "¿Cuál es la importancia del equilibrio entre tecnología e interacción humana?": [
+          "Opción A",
+          "Opción B",
+          "Opción C"
+        ]
+      }
+    },
+    "parse_options": {
+      "success": true,
+      "parsed_qa": [
+        {
+          "question": "¿Cómo está revolucionando la IA la educación?",
+          "options": [
+            "Opción A",
+            "Opción B",
+            "Opción C"
+          ],
+          "correct_answer": "Opción A"
+        },
+        {
+          "question": "¿Qué beneficios ofrece la personalización del aprendizaje?",
+          "options": [
+            "Opción A",
+            "Opción B",
+            "Opción C"
+          ],
+          "correct_answer": "Opción A"
+        },
+        {
+          "question": "¿Cuál es la importancia del equilibrio entre tecnología e interacción humana?",
+          "options": [
+            "Opción A",
+            "Opción B",
+            "Opción C"
+          ],
+          "correct_answer": "Opción A"
+        }
+      ]
+    },
+    "final_response": {
+      "success": true,
+      "job_id": "83b23fb1-80f2-427c-9ab6-c86cd82f691f",
+      "timestamp": "2025-10-12T11:17:27.775041",
+      "summary": {
+        "text": "La inteligencia artificial está revolucionando la educación de maneras nunca antes. Los sistemas de IA pueden personalizar el aprendizaje adaptándose al ritmo y estilo de cada estudiante. Las tecnologías como el procesamiento de lenguaje natural permiten crear asistentes virtuales.",
+        "original_length": 948,
+        "summary_length": 282
+      },
+      "video": {
+        "video_id": "mock_video_282b216c",
+        "video_url": "https://mock-veed.io/videos/mock_video_282b216c",
+        "thumbnail_url": "https://mock-veed.io/videos/mock_video_282b216c"
+      },
+      "questions_and_answers": [
+        {
+          "question": "¿Cómo está revolucionando la IA la educación?",
+          "options": [
+            "Opción A",
+            "Opción B",
+            "Opción C"
+          ],
+          "correct_answer": "Opción A"
+        },
+        {
+          "question": "¿Qué beneficios ofrece la personalización del aprendizaje?",
+          "options": [
+            "Opción A",
+            "Opción B",
+            "Opción C"
+          ],
+          "correct_answer": "Opción A"
+        },
+        {
+          "question": "¿Cuál es la importancia del equilibrio entre tecnología e interacción humana?",
+          "options": [
+            "Opción A",
+            "Opción B",
+            "Opción C"
+          ],
+          "correct_answer": "Opción A"
+        }
+      ],
+      "statistics": {
+        "total_questions": 3,
+        "video_generated": true,
+        "summary_generated": true
+      }
+    }
+  }
+}

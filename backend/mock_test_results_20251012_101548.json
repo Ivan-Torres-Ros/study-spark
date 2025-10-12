@@ -1,0 +1,38 @@
+{
+  "timestamp": "2025-10-12T10:15:40.718997",
+  "test_type": "mock",
+  "tests": {
+    "huggingface": {
+      "success": true,
+      "summary": "La inteligencia artificial está transformando la educación mediante personalización del aprendizaje, análisis de datos educativos y optimización de métodos de enseñanza.",
+      "original_length": 465,
+      "summary_length": 169,
+      "model": "facebook/bart-large-cnn (simulado)"
+    },
+    "elevenlabs": {
+      "success": true,
+      "audio_file": "mock_audio_1ed63ac1.mp3",
+      "size_bytes": 1024000,
+      "text_length": 169,
+      "voice_id": "21m00Tcm4TlvDq8ikWAM (simulado)"
+    },
+    "veed": {
+      "success": true,
+      "video_id": "video_7c621b58",
+      "video_url": "https://veed.io/videos/video_7c621b58",
+      "thumbnail_url": "https://veed.io/thumbnails/video_7c621b58.jpg",
+      "status": "completed",
+      "duration": 30.5
+    },
+    "n8n_flow": {
+      "success": true,
+      "job_id": "f8467d3e-318e-4cb3-b212-a56ad3689d58",
+      "result": {
+        "summary": "Resumen generado por n8n",
+        "audio_url": "https://example.com/audio.mp3",
+        "video_url": "https://example.com/video.mp4",
+        "status": "completed"
+      }
+    }
+  }
+}

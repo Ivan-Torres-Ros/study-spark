@@ -1,0 +1,29 @@
+{
+  "timestamp": "2025-10-12T11:33:55.667061",
+  "test_type": "real_n8n_connection",
+  "webhook_url": "https://cheesetorres.app.n8n.cloud/webhook/studyspark",
+  "tests": {
+    "health_check": {
+      "success": true,
+      "status_code": 404,
+      "message": "n8n responde a peticiones GET"
+    },
+    "webhook_connection": {
+      "success": true,
+      "status_code": 200,
+      "response_text": "",
+      "webhook_url": "https://cheesetorres.app.n8n.cloud/webhook/studyspark",
+      "data_sent": {
+        "text": "\n        La inteligencia artificial está revolucionando la educación de maneras nunca antes vistas. \n        Los sistemas de IA pueden personalizar el aprendizaje adaptándose al ritmo y estilo de cada estudiante, \n        proporcionando explicaciones personalizadas y ejercicios adaptativos. Además, la IA puede analizar \n        grandes cantidades de datos educativos para identificar patrones de aprendizaje y optimizar \n        los métodos de enseñanza. Las tecnologías como el procesamiento de lenguaje natural permiten \n        crear asistentes virtuales que responden preguntas de estudiantes en tiempo real, mientras que \n        el machine learning puede predecir qué estudiantes necesitan apoyo adicional. Sin embargo, es \n        importante equilibrar la tecnología con la interacción humana, ya que la educación no solo se \n        trata de transmitir información, sino también de desarrollar habilidades sociales y emocionales.\n        ",
+        "user_id": "test_user",
+        "job_id": "d7baaf28-b493-4464-a6c9-d74939688b76",
+        "timestamp": "2025-10-12T11:33:56.215937",
+        "content_type": "text",
+        "images": {
+          "man": "https://raw.githubusercontent.com/your-repo/study-spark/main/assets/images/man-avatar.png",
+          "woman": "https://raw.githubusercontent.com/your-repo/study-spark/main/assets/images/woman-avatar.png"
+        }
+      }
+    }
+  }
+}
