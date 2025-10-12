@@ -50,94 +50,36 @@ const Home = () => {
           setOriginalText(content.textContent);
         }
         
-        // Crear FormData para enviar todo al backend
-        const formData = new FormData();
+        // Crear payload simple para el backend
+        const payload = {
+          content: content.textContent || '', // Texto del usuario
+          input_type: 'combined'
+        };
         
-        // Añadir texto si existe
-        if (content.textContent) {
-          formData.append('text', content.textContent);
+        // Enviar al webhook de n8n
+        const response = await fetch('https://cheesetorres.app.n8n.cloud/webhook-test/studyspark', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
         }
         
-        // Añadir archivos PDF si existen
-        if (content.files && content.files.length > 0) {
-          content.files.forEach((file, index) => {
-            formData.append(`file_${index}`, file);
-          });
-        }
+        const data = await response.json();
+        console.log('Response from n8n:', data);
         
-        // Añadir indicador de contenido combinado
-        formData.append('input_type', 'combined');
-        
-        // MVP: Simular procesamiento sin backend
-        console.log('Processing combined content (MVP mode):', content);
-        
-        // Simular tiempo de procesamiento
-        setTimeout(() => {
-          setSummary({
-            topics: [
-              {
-                title: "Introduction to the Topic",
-                summary: "This section covers the fundamental concepts and provides a comprehensive overview of the main subject matter. It establishes the foundation for understanding more advanced topics.",
-                keyPoints: [
-                  "Core concepts and definitions",
-                  "Historical context and background",
-                  "Key principles and methodologies",
-                  "Practical applications and examples"
-                ]
-              },
-              {
-                title: "Advanced Concepts",
-                summary: "Building upon the foundational knowledge, this section explores more complex ideas and their interconnections. It delves into sophisticated theories and their real-world implications.",
-                keyPoints: [
-                  "Complex theoretical frameworks",
-                  "Advanced methodologies and techniques",
-                  "Interdisciplinary connections",
-                  "Future research directions"
-                ]
-              },
-              {
-                title: "Practical Applications",
-                summary: "This section demonstrates how theoretical knowledge translates into practical solutions. It provides real-world examples and case studies that illustrate the concepts in action.",
-                keyPoints: [
-                  "Real-world implementation strategies",
-                  "Case studies and examples",
-                  "Best practices and methodologies",
-                  "Common challenges and solutions"
-                ]
-              }
-            ]
-          });
-          
-          setQuiz({
-            questions: [
-              {
-                question: "What is the main focus of the introduction section?",
-                options: [
-                  "Advanced theoretical frameworks",
-                  "Fundamental concepts and overview",
-                  "Practical implementation strategies",
-                  "Future research directions"
-                ],
-                correctAnswer: 1,
-                explanation: "The introduction section focuses on fundamental concepts and provides a comprehensive overview."
-              },
-              {
-                question: "Which section covers real-world applications?",
-                options: [
-                  "Introduction to the Topic",
-                  "Advanced Concepts",
-                  "Practical Applications",
-                  "All of the above"
-                ],
-                correctAnswer: 2,
-                explanation: "The Practical Applications section demonstrates how theoretical knowledge translates into real-world solutions."
-              }
-            ]
-          });
-          
+        // Procesar respuesta real de n8n
+        if (data.success && data.data) {
+          setSummary(data.data.summary);
+          setQuiz(data.data.quiz);
           setCurrentStep('summary');
-          setIsLoading(false);
-        }, 3000); // 3 segundos de simulación
+        } else {
+          throw new Error('Invalid response from n8n');
+        }
+        
+        setIsLoading(false);
         
       } else {
         // Procesamiento de solo texto (compatibilidad)

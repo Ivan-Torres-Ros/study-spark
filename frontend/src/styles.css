@@ -150,7 +150,7 @@ body {
 .logo-link p {
   font-size: var(--font-size-sm);
   color: var(--gray-500);
-  margin: 0;
+  margin: var(--space-1) 0 0 0;
   font-weight: 500;
 }
 
@@ -210,7 +210,7 @@ body {
   background: linear-gradient(135deg, var(--accent-600) 0%, var(--accent-500) 100%);
   color: white;
   padding: var(--space-3) var(--space-6);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-xl);
   text-decoration: none;
   font-weight: 600;
   transition: all 0.3s ease;
@@ -224,8 +224,9 @@ body {
 }
 
 .history-btn:hover {
-  transform: translateY(-2px);
+  transform: translateY(-1px);
   box-shadow: var(--shadow-md);
+  background: linear-gradient(135deg, var(--accent-700) 0%, var(--accent-600) 100%);
 }
 
 .history-btn svg {
@@ -250,6 +251,8 @@ body {
   border: 1px solid var(--gray-200);
   overflow: hidden;
   transition: all 0.2s ease;
+  width: 100%;
+  max-width: 100%;
 }
 
 .card:hover {
@@ -361,7 +364,8 @@ body {
 
 /* Professional Profile Page */
 .profile-page {
-  max-width: 1200px;
+  max-width: 95%;
+  width: 95%;
   margin: 0 auto;
   padding: var(--space-8);
 }
@@ -391,6 +395,8 @@ body {
 .profile-content {
   display: grid;
   gap: var(--space-8);
+  width: 100%;
+  grid-template-columns: 1fr;
 }
 
 .profile-section {
@@ -399,6 +405,8 @@ body {
   box-shadow: var(--shadow-lg);
   border: 1px solid var(--gray-200);
   overflow: hidden;
+  width: 100%;
+  max-width: 100%;
 }
 
 .profile-section h3 {
@@ -469,21 +477,22 @@ body {
 /* Visual Selectors */
 .visual-selector {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: var(--space-4);
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-3);
 }
 
 .visual-option {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-6);
+  gap: var(--space-2);
+  padding: var(--space-5);
   border: 2px solid var(--gray-200);
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-lg);
   background: white;
   cursor: pointer;
   transition: all 0.2s ease;
+  min-height: 100px;
   text-align: center;
 }
 
@@ -500,7 +509,7 @@ body {
 }
 
 .option-icon {
-  font-size: var(--font-size-2xl);
+  font-size: var(--font-size-3xl);
   margin-bottom: var(--space-2);
 }
 
@@ -512,6 +521,7 @@ body {
 
 .visual-option.selected .option-text {
   color: var(--primary-700);
+  font-weight: 700;
 }
 
 /* Profile Footer */
@@ -559,9 +569,10 @@ body {
 /* Stats Grid */
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: var(--space-6);
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
   padding: var(--space-6);
+  margin: 0 var(--space-4);
 }
 
 .stat-card {
@@ -570,8 +581,13 @@ body {
   padding: var(--space-6);
   text-align: center;
   border: 1px solid var(--gray-200);
-  box-shadow: var(--shadow-sm);
+  min-height: 120px;
+  box-shadow: var(--shadow-md);
   transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
 
 .stat-card:hover {
@@ -587,7 +603,7 @@ body {
 }
 
 .stat-label {
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-base);
   color: var(--gray-600);
   font-weight: 500;
 }
@@ -927,8 +943,9 @@ body {
 
 .text-input {
   width: 100%;
-  max-width: 800px;
+  max-width: 100%;
   padding: var(--space-6);
+  min-height: 120px;
   border: 2px solid var(--gray-200);
   border-radius: var(--radius-xl);
   font-size: var(--font-size-base);
@@ -978,22 +995,22 @@ body {
 
 .conversations-list {
   width: 100%;
-  max-width: 600px;
-  display: flex;
-  flex-direction: column;
+  max-width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
   gap: var(--space-4);
 }
 
 .conversation-item {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  flex-direction: column;
   padding: var(--space-4);
   background: white;
   border: 1px solid var(--gray-200);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
   transition: all 0.3s ease;
+  gap: var(--space-3);
 }
 
 .conversation-item:hover {
@@ -1014,10 +1031,144 @@ body {
   margin-bottom: var(--space-1);
 }
 
+.conversation-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-2);
+}
+
+.conversation-stats {
+  display: flex;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.conversation-stats .stats-group {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.conversation-stats .stat {
+  font-size: var(--font-size-xs);
+  color: var(--gray-600);
+  background: var(--gray-50);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--gray-200);
+  height: 24px;
+  display: flex;
+  align-items: center;
+}
+
+.conversation-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.conversation-stats .btn {
+  height: 24px;
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--font-size-xs);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--primary-500);
+  background: var(--primary-500);
+  color: white;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.conversation-stats .btn:hover {
+  background: var(--primary-600);
+  border-color: var(--primary-600);
+  transform: translateY(-1px);
+}
+
+/* History Modal - Una columna */
+.history-modal-list {
+  display: flex !important;
+  flex-direction: column !important;
+  grid-template-columns: none !important;
+  gap: var(--space-4);
+}
+
+.history-modal-list .conversation-item {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+  align-items: flex-start !important;
+  gap: var(--space-4) !important;
+  position: relative !important;
+}
+
+.history-modal-list .conversation-info {
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: var(--space-2) !important;
+}
+
+.history-modal-list .conversation-stats {
+  margin-top: 0 !important;
+  justify-content: flex-start !important;
+}
+
+.history-modal-list .btn {
+  align-self: flex-end !important;
+  margin-top: 0 !important;
+  position: relative !important;
+  height: 24px !important;
+  padding: var(--space-1) var(--space-6) !important;
+  font-size: var(--font-size-xs) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: var(--radius-sm) !important;
+  border: 1px solid var(--primary-500) !important;
+  background: var(--primary-500) !important;
+  color: white !important;
+  font-weight: 600 !important;
+  transition: all 0.2s ease !important;
+  min-width: 80px !important;
+}
+
+.history-modal-list .btn:hover {
+  background: var(--primary-600) !important;
+  border-color: var(--primary-600) !important;
+  transform: translateY(-1px) !important;
+}
+
+.history-modal-list .conversation-header {
+  justify-content: space-between !important;
+  align-items: center !important;
+  width: 100% !important;
+}
+
+.history-modal-list .conversation-date {
+  position: absolute !important;
+  top: 0 !important;
+  right: 0 !important;
+  margin: 0 !important;
+  font-size: var(--font-size-xs) !important;
+  color: var(--gray-500) !important;
+  background: var(--gray-50) !important;
+  padding: var(--space-1) var(--space-2) !important;
+  border-radius: var(--radius-sm) !important;
+  border: 1px solid var(--gray-200) !important;
+}
+
 .conversation-date {
   color: var(--gray-500);
   font-size: var(--font-size-xs);
 }
+
 
 /* Upload Features */
 .upload-features {
@@ -1166,6 +1317,12 @@ body {
   align-items: center;
 }
 
+.history-modal-title-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
 .history-modal-header h3 {
   font-size: var(--font-size-xl);
   font-weight: 700;
@@ -1174,6 +1331,12 @@ body {
   display: flex;
   align-items: center;
   gap: var(--space-2);
+}
+
+.history-modal-header p {
+  font-size: var(--font-size-sm);
+  color: var(--gray-600);
+  margin: 0;
 }
 
 .history-modal-content {

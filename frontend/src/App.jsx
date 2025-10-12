@@ -105,42 +105,116 @@ function App() {
         {showHistoryModal && (
           <div className="history-modal-overlay">
             <div className="history-modal">
-              <div className="history-modal-header">
-                <h3>📚 Your Study History</h3>
-                <button 
-                  className="close-btn"
-                  onClick={() => setShowHistoryModal(false)}
-                >
-                  ✕
-                </button>
-              </div>
+                  <div className="history-modal-header">
+                    <div className="history-modal-title-section">
+                      <h3>📚 Study History</h3>
+                      <p>Access your previous study sessions</p>
+                    </div>
+                    <button 
+                      className="close-btn"
+                      onClick={() => setShowHistoryModal(false)}
+                    >
+                      ✕
+                    </button>
+                  </div>
               <div className="history-modal-content">
-                <div className="conversations-list">
-                  <div className="conversation-item">
-                    <div className="conversation-info">
-                      <h4>Machine Learning Basics</h4>
-                      <p>Introduction to ML concepts and algorithms</p>
-                      <span className="conversation-date">2024-01-15</span>
+                  <div className="conversations-list history-modal-list">
+                    <div className="conversation-item">
+                      <div className="conversation-info">
+                        <div className="conversation-header">
+                          <h4>🧠 Machine Learning Basics</h4>
+                          <span className="conversation-date">2024-01-15</span>
+                        </div>
+                        <p>Introduction to ML concepts and algorithms</p>
+                        <div className="conversation-stats">
+                          <span className="stat">📊 3 Topics</span>
+                          <span className="stat">❓ 5 Questions</span>
+                          <span className="stat">⏱️ 12 min</span>
+                        </div>
+                      </div>
+                      <button className="btn btn-primary">Load</button>
                     </div>
-                    <button className="btn btn-primary">Load</button>
-                  </div>
-                  <div className="conversation-item">
-                    <div className="conversation-info">
-                      <h4>React Components</h4>
-                      <p>Understanding React component lifecycle</p>
-                      <span className="conversation-date">2024-01-10</span>
+                    
+                    <div className="conversation-item">
+                      <div className="conversation-info">
+                        <div className="conversation-header">
+                          <h4>⚛️ React Components</h4>
+                          <span className="conversation-date">2024-01-10</span>
+                        </div>
+                        <p>Understanding React component lifecycle</p>
+                        <div className="conversation-stats">
+                          <span className="stat">📊 2 Topics</span>
+                          <span className="stat">❓ 3 Questions</span>
+                          <span className="stat">⏱️ 8 min</span>
+                        </div>
+                      </div>
+                      <button className="btn btn-primary">Load</button>
                     </div>
-                    <button className="btn btn-primary">Load</button>
-                  </div>
-                  <div className="conversation-item">
-                    <div className="conversation-info">
-                      <h4>Database Design</h4>
-                      <p>SQL and NoSQL database principles</p>
-                      <span className="conversation-date">2024-01-05</span>
+                    
+                    <div className="conversation-item">
+                      <div className="conversation-info">
+                        <div className="conversation-header">
+                          <h4>🗄️ Database Design</h4>
+                          <span className="conversation-date">2024-01-05</span>
+                        </div>
+                        <p>SQL and NoSQL database principles</p>
+                        <div className="conversation-stats">
+                          <span className="stat">📊 4 Topics</span>
+                          <span className="stat">❓ 7 Questions</span>
+                          <span className="stat">⏱️ 15 min</span>
+                        </div>
+                      </div>
+                      <button className="btn btn-primary">Load</button>
                     </div>
-                    <button className="btn btn-primary">Load</button>
+                    
+                    <div className="conversation-item">
+                      <div className="conversation-info">
+                        <div className="conversation-header">
+                          <h4>🎨 UI/UX Design</h4>
+                          <span className="conversation-date">2024-01-02</span>
+                        </div>
+                        <p>User interface and experience design principles</p>
+                        <div className="conversation-stats">
+                          <span className="stat">📊 3 Topics</span>
+                          <span className="stat">❓ 4 Questions</span>
+                          <span className="stat">⏱️ 10 min</span>
+                        </div>
+                      </div>
+                      <button className="btn btn-primary">Load</button>
+                    </div>
+                    
+                    <div className="conversation-item">
+                      <div className="conversation-info">
+                        <div className="conversation-header">
+                          <h4>🔐 Cybersecurity</h4>
+                          <span className="conversation-date">2023-12-28</span>
+                        </div>
+                        <p>Network security and data protection</p>
+                        <div className="conversation-stats">
+                          <span className="stat">📊 5 Topics</span>
+                          <span className="stat">❓ 8 Questions</span>
+                          <span className="stat">⏱️ 18 min</span>
+                        </div>
+                      </div>
+                      <button className="btn btn-primary">Load</button>
+                    </div>
+                    
+                    <div className="conversation-item">
+                      <div className="conversation-info">
+                        <div className="conversation-header">
+                          <h4>🌐 Web Development</h4>
+                          <span className="conversation-date">2023-12-20</span>
+                        </div>
+                        <p>Modern web development with React and Node.js</p>
+                        <div className="conversation-stats">
+                          <span className="stat">📊 4 Topics</span>
+                          <span className="stat">❓ 6 Questions</span>
+                          <span className="stat">⏱️ 14 min</span>
+                        </div>
+                      </div>
+                      <button className="btn btn-primary">Load</button>
+                    </div>
                   </div>
-                </div>
               </div>
             </div>
           </div>
@@ -164,12 +238,14 @@ function Header({ session, profile, showHistoryModal, setShowHistoryModal }) {
               </Link>
             </div>
             <div className="header-right">
-              <button 
-                className="history-btn"
-                onClick={() => setShowHistoryModal(true)}
-              >
-                📚 History
-              </button>
+              {!isProfile && (
+                <button 
+                  className="history-btn"
+                  onClick={() => setShowHistoryModal(true)}
+                >
+                  📚 Study History
+                </button>
+              )}
               <Link
                 to={isProfile ? "/" : "/profile"}
                 className={`profile-link ${isProfile ? 'back-link' : ''}`}

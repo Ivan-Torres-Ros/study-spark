@@ -329,15 +329,15 @@ const Profile = ({ isLoggedIn = false, profile: initialProfile, setProfile: setG
           <div className="card-content">
             <div className="stats-grid">
               <div className="stat-card">
-                <div className="stat-number">0</div>
+                <div className="stat-number">47</div>
                 <div className="stat-label">Files Processed</div>
               </div>
               <div className="stat-card">
-                <div className="stat-number">0</div>
-                <div className="stat-label">Quizzes Completed</div>
+                <div className="stat-number">23</div>
+                <div className="stat-label">Summaries Generated</div>
               </div>
               <div className="stat-card">
-                <div className="stat-number">0%</div>
+                <div className="stat-number">87%</div>
                 <div className="stat-label">Average Score</div>
               </div>
             </div>
@@ -537,8 +537,114 @@ const Profile = ({ isLoggedIn = false, profile: initialProfile, setProfile: setG
             <h3 className="card-title">📚 Study History</h3>
           </div>
           <div className="card-content">
-            <div className="history-placeholder">
-              <p>Your history of processed files and quiz results will appear here.</p>
+            <div className="conversations-list">
+              <div className="conversation-item">
+                <div className="conversation-info">
+                  <div className="conversation-header">
+                    <h4>🧠 Machine Learning Basics</h4>
+                    <span className="conversation-date">2024-01-15</span>
+                  </div>
+                  <p>Introduction to ML concepts and algorithms</p>
+                  <div className="conversation-stats">
+                    <div className="stats-group">
+                      <span className="stat">📊 3 Topics</span>
+                      <span className="stat">❓ 5 Questions</span>
+                      <span className="stat">⏱️ 12 min</span>
+                    </div>
+                    <button className="btn btn-primary">Show More</button>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="conversation-item">
+                <div className="conversation-info">
+                  <div className="conversation-header">
+                    <h4>⚛️ React Components</h4>
+                    <span className="conversation-date">2024-01-10</span>
+                  </div>
+                  <p>Understanding React component lifecycle</p>
+                  <div className="conversation-stats">
+                    <div className="stats-group">
+                      <span className="stat">📊 2 Topics</span>
+                      <span className="stat">❓ 3 Questions</span>
+                      <span className="stat">⏱️ 8 min</span>
+                    </div>
+                    <button className="btn btn-primary">Show More</button>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="conversation-item">
+                <div className="conversation-info">
+                  <div className="conversation-header">
+                    <h4>🗄️ Database Design</h4>
+                    <span className="conversation-date">2024-01-05</span>
+                  </div>
+                  <p>SQL and NoSQL database principles</p>
+                  <div className="conversation-stats">
+                    <div className="stats-group">
+                      <span className="stat">📊 4 Topics</span>
+                      <span className="stat">❓ 7 Questions</span>
+                      <span className="stat">⏱️ 15 min</span>
+                    </div>
+                    <button className="btn btn-primary">Show More</button>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="conversation-item">
+                <div className="conversation-info">
+                  <div className="conversation-header">
+                    <h4>🎨 UI/UX Design</h4>
+                    <span className="conversation-date">2024-01-02</span>
+                  </div>
+                  <p>User interface and experience design principles</p>
+                  <div className="conversation-stats">
+                    <div className="stats-group">
+                      <span className="stat">📊 3 Topics</span>
+                      <span className="stat">❓ 4 Questions</span>
+                      <span className="stat">⏱️ 10 min</span>
+                    </div>
+                    <button className="btn btn-primary">Show More</button>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="conversation-item">
+                <div className="conversation-info">
+                  <div className="conversation-header">
+                    <h4>🔐 Cybersecurity</h4>
+                    <span className="conversation-date">2023-12-28</span>
+                  </div>
+                  <p>Network security and data protection</p>
+                  <div className="conversation-stats">
+                    <div className="stats-group">
+                      <span className="stat">📊 5 Topics</span>
+                      <span className="stat">❓ 8 Questions</span>
+                      <span className="stat">⏱️ 18 min</span>
+                    </div>
+                    <button className="btn btn-primary">Show More</button>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="conversation-item">
+                <div className="conversation-info">
+                  <div className="conversation-header">
+                    <h4>🌐 Web Development</h4>
+                    <span className="conversation-date">2023-12-20</span>
+                  </div>
+                  <p>Modern web development with React and Node.js</p>
+                  <div className="conversation-stats">
+                    <div className="stats-group">
+                      <span className="stat">📊 4 Topics</span>
+                      <span className="stat">❓ 6 Questions</span>
+                      <span className="stat">⏱️ 14 min</span>
+                    </div>
+                    <button className="btn btn-primary">Show More</button>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
