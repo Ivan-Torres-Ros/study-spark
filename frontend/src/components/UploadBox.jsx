@@ -30,12 +30,12 @@ const UploadBox = ({ onFileUpload, onTextInput, onLoadConversation, onAddMoreCon
     
     if (e.dataTransfer.files && e.dataTransfer.files[0]) {
       const file = e.dataTransfer.files[0];
-      if (file.type === 'application/pdf') {
+      if (file.type === 'application/pdf' || file.type.startsWith('text/')) {
         // Añadir archivo a la lista local y notificar al padre
         setAddedFiles(prev => [...prev, file]);
         onFileUpload(file);
       } else {
-        alert('Please upload only PDF files.');
+        alert('Please upload only PDF or text files.');
       }
     }
   };
@@ -43,7 +43,7 @@ const UploadBox = ({ onFileUpload, onTextInput, onLoadConversation, onAddMoreCon
   const handleFileInput = (e) => {
     if (e.target.files && e.target.files[0]) {
       const file = e.target.files[0];
-      if (file.type === 'application/pdf') {
+      if (file.type === 'application/pdf' || file.type.startsWith('text/')) {
         if (isEditMode) {
           onAddMoreFiles(file);
         } else {
@@ -52,7 +52,7 @@ const UploadBox = ({ onFileUpload, onTextInput, onLoadConversation, onAddMoreCon
           onFileUpload(file);
         }
       } else {
-        alert('Please upload only PDF files.');
+        alert('Please upload only PDF or text files.');
       }
     }
   };
@@ -159,13 +159,13 @@ const UploadBox = ({ onFileUpload, onTextInput, onLoadConversation, onAddMoreCon
                 <p className="upload-text">
                   {dragActive ? 'Drop the file here' : isEditMode ? 'Add more PDF files' : 'Click or drag your PDF here'}
                 </p>
-                <p className="upload-hint">PDF files only</p>
+                <p className="upload-hint">PDF and text files (.txt, .md, .doc, .docx)</p>
               </div>
               
               <input
                 id="file-input"
                 type="file"
-                accept=".pdf"
+                accept=".pdf,.txt,.md,.doc,.docx"
                 onChange={handleFileInput}
                 style={{ display: 'none' }}
               />

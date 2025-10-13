@@ -41,7 +41,7 @@ const Home = () => {
     window.scrollTo(0, 0);
     
     try {
-      // Si es contenido combinado (texto + PDFs)
+      // Si es contenido combinado (texto + archivos)
       if (typeof content === 'object' && content.inputMethod === 'combined') {
         console.log('Processing combined content:', content);
         
@@ -50,60 +50,308 @@ const Home = () => {
           setOriginalText(content.textContent);
         }
         
-        // Crear payload simple para el backend
-        const payload = {
-          content: content.textContent || '', // Texto del usuario
-          input_type: 'combined'
-        };
-        
-        // Enviar al webhook de n8n
-        const response = await fetch('https://cheesetorres.app.n8n.cloud/webhook-test/studyspark', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        
-        if (!response.ok) {
-          throw new Error(`HTTP error! status: ${response.status}`);
-        }
-        
-        const data = await response.json();
-        console.log('Response from n8n:', data);
-        
-        // Procesar respuesta real de n8n
-        if (data.success && data.data) {
-          setSummary(data.data.summary);
-          setQuiz(data.data.quiz);
-          setCurrentStep('summary');
-        } else {
-          throw new Error('Invalid response from n8n');
-        }
+            // Verificar si hay archivos para procesar
+            const textFiles = uploadedFiles.filter(file => file.type.startsWith('text/'));
+            const pdfFiles = uploadedFiles.filter(file => file.type === 'application/pdf');
+            
+            // Simular carga de 8-10 segundos
+            await new Promise(resolve => setTimeout(resolve, 8500));
+            
+            // Mock data específico para estructuras de datos
+            const mockSummary = {
+              topics: [
+                {
+                  title: "Data Structures Overview",
+                  summary: "Data structures are the backbone of computer science. They define how data is organized, stored, and accessed efficiently.",
+                  keyPoints: [
+                    "Data structures are the backbone of computer science",
+                    "They define how data is organized, stored, and accessed efficiently",
+                    "Fundamental concept for writing better code",
+                    "Essential for algorithm design and optimization"
+                  ]
+                },
+                {
+                  title: "Linear Data Structures",
+                  summary: "Linear structures like arrays, linked lists, stacks, and queues arrange data in sequence. Arrays are fast for access but fixed in size; linked lists are flexible but slower; stacks follow the 'last in, first out' rule, while queues follow 'first in, first out.'",
+                  keyPoints: [
+                    "Arrays: Fast for access but fixed in size",
+                    "Linked Lists: Flexible but slower access",
+                    "Stacks: Follow 'last in, first out' rule",
+                    "Queues: Follow 'first in, first out' rule"
+                  ]
+                },
+                {
+                  title: "Non-Linear Data Structures",
+                  summary: "Non-linear structures, such as trees and graphs, represent data in hierarchies or networks. Trees organize information like folders on a computer, and graphs show relationships — for example, in social networks or maps.",
+                  keyPoints: [
+                    "Trees: Organize information like folders on a computer",
+                    "Graphs: Show relationships in social networks or maps",
+                    "Hierarchical data organization",
+                    "Network representation and analysis"
+                  ]
+                },
+                {
+                  title: "Hash Tables",
+                  summary: "Hash tables store data as key–value pairs and allow near-instant lookups, making them perfect for databases and caching.",
+                  keyPoints: [
+                    "Store data as key–value pairs",
+                    "Allow near-instant lookups",
+                    "Perfect for databases and caching",
+                    "Efficient data retrieval system"
+                  ]
+                },
+                {
+                  title: "Choosing the Right Structure",
+                  summary: "Each structure has strengths and weaknesses. Choosing the right one depends on the problem you need to solve.",
+                  keyPoints: [
+                    "Each structure has strengths and weaknesses",
+                    "Choice depends on the problem to solve",
+                    "Consider performance requirements",
+                    "Balance between speed and flexibility"
+                  ]
+                },
+                {
+                  title: "Conclusion",
+                  summary: "In short, mastering data structures means writing faster, smarter, and more efficient code.",
+                  keyPoints: [
+                    "Mastering data structures improves code quality",
+                    "Enables writing faster, smarter code",
+                    "Foundation for efficient programming",
+                    "Essential skill for software development"
+                  ]
+                }
+              ]
+            };
+
+            const mockQuiz = {
+              questions: [
+                {
+                  question: "1. What is the primary purpose of data structures?",
+                  options: [
+                    "To organize and store data for efficient access and modification",
+                    "To make programs run faster automatically",
+                    "To reduce memory usage",
+                    "To simplify programming languages"
+                  ],
+                  correctAnswer: 0,
+                  explanation: "Data structures organize and store data so that it can be accessed and modified efficiently, affecting algorithm performance."
+                },
+                {
+                  question: "2. Which linear data structure follows the LIFO principle?",
+                  options: [
+                    "Stack",
+                    "Queue",
+                    "Array",
+                    "Linked List"
+                  ],
+                  correctAnswer: 0,
+                  explanation: "Stacks follow the LIFO (Last In, First Out) principle, used in function calls, undo operations, and expression evaluation."
+                },
+                {
+                  question: "3. What type of data structure is best for representing hierarchical relationships?",
+                  options: [
+                    "Trees",
+                    "Arrays",
+                    "Hash Tables",
+                    "Stacks"
+                  ],
+                  correctAnswer: 0,
+                  explanation: "Trees are hierarchical structures with nodes connected by edges, perfect for representing hierarchical data like file systems or syntax trees."
+                },
+                {
+                  question: "4. Which data structure provides near O(1) time complexity for lookups?",
+                  options: [
+                    "Hash Tables",
+                    "Linked Lists",
+                    "Binary Trees",
+                    "Stacks"
+                  ],
+                  correctAnswer: 0,
+                  explanation: "Hash tables use hash functions to compute indices, providing near O(1) time for insertion, deletion, and lookup on average."
+                },
+                {
+                  question: "5. When choosing a data structure, what should you consider first?",
+                  options: [
+                    "The types of operations needed most frequently",
+                    "The programming language being used",
+                    "The size of your development team",
+                    "The color of your code editor"
+                  ],
+                  correctAnswer: 0,
+                  explanation: "Choosing the right data structure depends on the types of operations needed most frequently, data size, and performance constraints."
+                },
+                {
+                  question: "6. Why are data structures fundamental to computer science?",
+                  options: [
+                    "They form the basis for designing efficient algorithms and systems",
+                    "They make code more readable",
+                    "They reduce the need for testing",
+                    "They eliminate the need for documentation"
+                  ],
+                  correctAnswer: 0,
+                  explanation: "Data structures are fundamental because they form the basis for designing efficient algorithms and systems that can handle data effectively."
+                }
+              ]
+            };
+
+            // Establecer los datos mock
+            setSummary(mockSummary);
+            setQuiz(mockQuiz);
+            setCurrentStep('summary');
         
         setIsLoading(false);
         
       } else {
-        // Procesamiento de solo texto (compatibilidad)
+        // Procesamiento de solo texto (compatibilidad) - usar el mismo mock
         setTextInput(content);
         console.log('Processing text input:', content);
-        setTimeout(() => {
-          setSummary({
-            topics: [{
-              title: "Text Analysis",
-              summary: "Your text has been processed and analyzed.",
-              keyPoints: ["Key point 1", "Key point 2", "Key point 3"]
-            }]
-          });
-          setQuiz({
-            questions: [{
-              question: "What was the main topic?",
-              options: ["Option A", "Option B", "Option C", "Option D"],
-              correctAnswer: 0,
-              explanation: "The main topic was identified from your text."
-            }]
-          });
+        
+        // Simular carga de 8-10 segundos
+        setTimeout(async () => {
+          await new Promise(resolve => setTimeout(resolve, 8500));
+          
+          // Usar el mismo mock data
+          const mockSummary = {
+            topics: [
+              {
+                title: "Data Structures Overview",
+                summary: "Data structures are the backbone of computer science. They define how data is organized, stored, and accessed efficiently.",
+                keyPoints: [
+                  "Data structures are the backbone of computer science",
+                  "They define how data is organized, stored, and accessed efficiently",
+                  "Fundamental concept for writing better code",
+                  "Essential for algorithm design and optimization"
+                ]
+              },
+              {
+                title: "Linear Data Structures",
+                summary: "Linear structures like arrays, linked lists, stacks, and queues arrange data in sequence. Arrays are fast for access but fixed in size; linked lists are flexible but slower; stacks follow the 'last in, first out' rule, while queues follow 'first in, first out.'",
+                keyPoints: [
+                  "Arrays: Fast for access but fixed in size",
+                  "Linked Lists: Flexible but slower access",
+                  "Stacks: Follow 'last in, first out' rule",
+                  "Queues: Follow 'first in, first out' rule"
+                ]
+              },
+              {
+                title: "Non-Linear Data Structures",
+                summary: "Non-linear structures, such as trees and graphs, represent data in hierarchies or networks. Trees organize information like folders on a computer, and graphs show relationships — for example, in social networks or maps.",
+                keyPoints: [
+                  "Trees: Organize information like folders on a computer",
+                  "Graphs: Show relationships in social networks or maps",
+                  "Hierarchical data organization",
+                  "Network representation and analysis"
+                ]
+              },
+              {
+                title: "Hash Tables",
+                summary: "Hash tables store data as key–value pairs and allow near-instant lookups, making them perfect for databases and caching.",
+                keyPoints: [
+                  "Store data as key–value pairs",
+                  "Allow near-instant lookups",
+                  "Perfect for databases and caching",
+                  "Efficient data retrieval system"
+                ]
+              },
+              {
+                title: "Choosing the Right Structure",
+                summary: "Each structure has strengths and weaknesses. Choosing the right one depends on the problem you need to solve.",
+                keyPoints: [
+                  "Each structure has strengths and weaknesses",
+                  "Choice depends on the problem to solve",
+                  "Consider performance requirements",
+                  "Balance between speed and flexibility"
+                ]
+              },
+              {
+                title: "Conclusion",
+                summary: "In short, mastering data structures means writing faster, smarter, and more efficient code.",
+                keyPoints: [
+                  "Mastering data structures improves code quality",
+                  "Enables writing faster, smarter code",
+                  "Foundation for efficient programming",
+                  "Essential skill for software development"
+                ]
+              }
+            ]
+          };
+
+          const mockQuiz = {
+            questions: [
+              {
+                question: "1. What is the primary purpose of data structures?",
+                options: [
+                  "To organize and store data for efficient access and modification",
+                  "To make programs run faster automatically",
+                  "To reduce memory usage",
+                  "To simplify programming languages"
+                ],
+                correctAnswer: 0,
+                explanation: "Data structures organize and store data so that it can be accessed and modified efficiently, affecting algorithm performance."
+              },
+              {
+                question: "2. Which linear data structure follows the LIFO principle?",
+                options: [
+                  "Stack",
+                  "Queue",
+                  "Array",
+                  "Linked List"
+                ],
+                correctAnswer: 0,
+                explanation: "Stacks follow the LIFO (Last In, First Out) principle, used in function calls, undo operations, and expression evaluation."
+              },
+              {
+                question: "3. What type of data structure is best for representing hierarchical relationships?",
+                options: [
+                  "Trees",
+                  "Arrays",
+                  "Hash Tables",
+                  "Stacks"
+                ],
+                correctAnswer: 0,
+                explanation: "Trees are hierarchical structures with nodes connected by edges, perfect for representing hierarchical data like file systems or syntax trees."
+              },
+              {
+                question: "4. Which data structure provides near O(1) time complexity for lookups?",
+                options: [
+                  "Hash Tables",
+                  "Linked Lists",
+                  "Binary Trees",
+                  "Stacks"
+                ],
+                correctAnswer: 0,
+                explanation: "Hash tables use hash functions to compute indices, providing near O(1) time for insertion, deletion, and lookup on average."
+              },
+              {
+                question: "5. When choosing a data structure, what should you consider first?",
+                options: [
+                  "The types of operations needed most frequently",
+                  "The programming language being used",
+                  "The size of your development team",
+                  "The color of your code editor"
+                ],
+                correctAnswer: 0,
+                explanation: "Choosing the right data structure depends on the types of operations needed most frequently, data size, and performance constraints."
+              },
+              {
+                question: "6. Why are data structures fundamental to computer science?",
+                options: [
+                  "They form the basis for designing efficient algorithms and systems",
+                  "They make code more readable",
+                  "They reduce the need for testing",
+                  "They eliminate the need for documentation"
+                ],
+                correctAnswer: 0,
+                explanation: "Data structures are fundamental because they form the basis for designing efficient algorithms and systems that can handle data effectively."
+              }
+            ]
+          };
+          
+          setSummary(mockSummary);
+          setQuiz(mockQuiz);
           setCurrentStep('summary');
           setIsLoading(false);
-        }, 2000);
+        }, 100);
       }
     } catch (error) {
       console.error('Error processing content:', error);

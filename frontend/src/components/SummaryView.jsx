@@ -1,11 +1,16 @@
 import React, { useState } from 'react';
 import VideoSection from './VideoSection';
+import DemoVideo from './DemoVideo';
+import AudioPlayer from './AudioPlayer';
 
 const SummaryView = ({ summary, onStartQuiz, onNewUpload, onEditInput }) => {
-  const [expandedCards, setExpandedCards] = useState({});
+  const [expandedCards, setExpandedCards] = useState({}); // All cards closed by default
   const [topicQuestions, setTopicQuestions] = useState({});
   const [userAnswers, setUserAnswers] = useState({});
   const [answerFeedback, setAnswerFeedback] = useState({});
+
+  // Debug: Log the summary data
+  console.log('SummaryView received summary:', summary);
 
   const toggleCard = (index) => {
     setExpandedCards(prev => ({
@@ -253,11 +258,21 @@ const SummaryView = ({ summary, onStartQuiz, onNewUpload, onEditInput }) => {
         </div>
       </div>
 
-      {/* AI Generated Video Section */}
-      <VideoSection 
-        isGenerating={true}
-        onGenerateVideo={() => console.log('Generate video clicked')}
-      />
+      {/* Audio Player Section */}
+      <AudioPlayer />
+      
+      {/* Video Section - Coming Soon */}
+      <div className="video-coming-soon">
+        <div className="coming-soon-header">
+          <h3>🎥 AI Generated Video</h3>
+          <p>Coming Soon - Video explanations will be available in future updates</p>
+        </div>
+        <div className="coming-soon-placeholder">
+          <div className="coming-soon-icon">🚧</div>
+          <h4>Video Generation in Development</h4>
+          <p>We're working on AI-generated video explanations for your study materials</p>
+        </div>
+      </div>
       
           <div className="summary-actions">
             <div className="primary-actions">
